@@ -1,65 +1,40 @@
-// Every tuning number and colour in one place. The playfield is a fixed 1280x720 logical area;
-// the renderer scales it to the window, so no rule below depends on the screen size.
-
-export const FIELD = { width: 1280, height: 720, groundY: 664 };
-
-/** The simulation's fixed step, in seconds: 60 updates a second whatever the display's rate. */
-export const STEP = 1 / 60;
-
+export const STEP = 1 / 120;
+export const PIXELS_PER_METRE = 30;
+export const MAX_LIVES = 3;
 export const PLAYER = {
-  width: 72,
-  height: 24,
-  speed: 560,
-  invulnerable: 1.5,
+  home: 278, min: 205, max: 454,
+  gravity: 1260, jump: 590, speed: 290,
+  width: 39, stand: 64, crouch: 28,
 };
 
-export const LIVES = 3;
+export const LEVELS = [
+  {
+    name: 'The Farmyard', finish: 'The barn door is open.', metres: 180,
+    pace: 278, bell: 12, spacing: [405, 530],
+    order: ['fence', 'hay', 'scarecrow', 'fence', 'hay', 'scarecrow'],
+    sky: ['#f4ca83', '#ffe8ac', '#fff0c0'],
+    hills: ['#e5a268', '#bd7657', '#8f6344'], track: ['#bc764b', '#804638', '#38262a'],
+  },
+  {
+    name: 'The Old Barn', finish: 'One room left. Follow the blue light.', metres: 210,
+    pace: 335, bell: 10, spacing: [390, 515],
+    order: ['hay', 'scarecrow', 'knife', 'fence', 'scarecrow', 'oven', 'hay'],
+    sky: ['#675377', '#ce7b76', '#ffb17f'],
+    hills: ['#9e6278', '#744b65', '#533b56'], track: ['#9e5e50', '#5e3741', '#2b2332'],
+  },
+  {
+    name: 'The Kitchen', finish: 'The forest gate is just ahead.', metres: 244,
+    pace: 397, bell: 9, spacing: [410, 505],
+    order: ['oven', 'knife', 'scarecrow', 'knife', 'oven', 'scarecrow', 'knife'],
+    sky: ['#171d34', '#293246', '#493746'],
+    hills: ['#514050', '#3c3348', '#29283b'], track: ['#785359', '#422e40', '#1e2030'],
+  },
+];
 
-export const KNIFE = {
-  minWidth: 40,
-  maxWidth: 110,
-  height: 36,
-  speed: 240,
-  speedPerLevel: 30,
-  speedJitter: 90,
-  interval: 0.55,
-  intervalScale: 0.88,
-  minInterval: 0.14,
-  dodgePoints: 1,
+export const HAZARDS = {
+  fence: { width: 68, height: 52 },
+  hay: { width: 74, height: 60 },
+  scarecrow: { width: 63, height: 68, lift: 39 },
+  knife: { width: 50, height: 81 },
+  oven: { width: 94, height: 72 },
 };
-
-export const CORN = {
-  size: 24,
-  speed: 190,
-  speedPerLevel: 14,
-  interval: 1.4,
-  intervalJitter: 0.8,
-  points: 10,
-};
-
-/** Seconds of play per level, and the last level: speeds and spawn rates stop growing there. */
-export const LEVEL = { seconds: 12, max: 12 };
-
-/** How many falling things can exist at once; the pool is allocated once, at boot. */
-export const POOL_SIZE = 64;
-
-export const PALETTE = {
-  backdrop: '#11141b',
-  sky: '#1b1f2a',
-  ground: '#2a3040',
-  player: '#8a5230',
-  tail: ['#a0522d', '#d2691e', '#e8a33c'],
-  head: '#c9d2e3',
-  wattle: '#e5534b',
-  knife: '#c9ced6',
-  handle: '#7a4a26',
-  corn: '#f2c94c',
-  panel: '#252b38',
-  text: '#eef1f5',
-  muted: '#8b93a3',
-};
-
-export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
-
-/** Where the best score is kept between visits (this browser only). */
-export const BEST_KEY = 'turkey-dodge.best';
