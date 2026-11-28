@@ -1,19 +1,80 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Turkey Dodge</title>
-<style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: knife; touch-action: none; }
-  /* Read aloud, never shown: the status line screen readers announce. */
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#38272d">
+  <title>Gobble Escape</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./game.css">
 </head>
-<body>
-<canvas id="game" aria-label="Turkey Dodge: move the turkey left and right to dodge falling knives and catch corn cobs"></canvas>
-<p id="status" role="status" aria-live="polite"></p>
-<script type="module" src="./src/main.js"></script>
+<body data-screen="title">
+  <canvas id="game" aria-label="Gobble Escape farm and running track"></canvas>
+
+  <header class="topbar">
+    <div class="wordmark"><span aria-hidden="true">◆</span> GOBBLE ESCAPE</div>
+    <div class="utilities">
+      <button id="mute" class="utility" type="button" aria-pressed="false">Sound on</button>
+      <button id="pause" class="utility" type="button" hidden>Pause <kbd>P</kbd></button>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Run statistics" hidden>
+    <div class="hud-metrics">
+      <div class="metric stage"><span>LEVEL <b id="level">01 / 03</b></span><strong id="level-name">The Farmyard</strong></div>
+      <div class="metric"><span>SCORE</span><strong id="score">000</strong></div>
+      <div class="metric"><span>DISTANCE</span><strong><b id="distance">0</b><small> m</small></strong></div>
+      <div class="metric"><span>LIVES</span><strong class="hearts" id="lives">♥♥♥</strong></div>
+      <div class="metric bell" id="bell-box"><span>DINNER BELL</span><strong id="bell">0:12</strong></div>
+    </div>
+    <div class="progress" id="route-progress"></div>
+  </section>
+
+  <section id="title" class="title-panel" aria-labelledby="title-heading">
+    <div class="eyebrow"><span></span> A THANKSGIVING CHASE</div>
+    <h1 id="title-heading">Gobble<br><em>Escape</em><span class="title-period">.</span></h1>
+    <p>You're the turkey. Run past the barn and through the kitchen before the farmer makes you dinner.</p>
+    <button id="start" class="primary" type="button"><span>Start the escape</span><span aria-hidden="true">→</span></button>
+    <div class="start-note">PRESS <kbd>SPACE</kbd> / TAP TO START <span aria-hidden="true">·</span> BEST <b id="best">0</b></div>
+  </section>
+
+  <section id="intermission" class="intermission" aria-labelledby="intermission-title" hidden>
+    <p class="eyebrow" id="intermission-kicker"></p>
+    <h2 id="intermission-title"></h2>
+    <p id="intermission-copy"></p>
+    <button type="button" id="continue" class="primary">Resume <span aria-hidden="true">→</span></button>
+  </section>
+
+  <section id="result" class="result-panel" aria-labelledby="result-title" hidden>
+    <div class="eyebrow"><span></span><b id="result-kicker"></b></div>
+    <h2 id="result-title"></h2>
+    <p id="result-copy"></p>
+    <div class="result-stats">
+      <div><span>SCORE</span><strong id="final-score"></strong></div>
+      <div><span>DISTANCE</span><strong><b id="final-distance"></b><small> m</small></strong></div>
+      <div><span>BEST</span><strong id="final-best"></strong></div>
+    </div>
+    <button id="restart" class="primary" type="button"><span>Run again</span><span aria-hidden="true">↻</span></button>
+    <div class="start-note">PRESS <kbd>R</kbd> TO RESTART</div>
+  </section>
+
+  <div id="touch-controls" aria-label="Touch controls" hidden>
+    <button type="button" data-action="jump"><span aria-hidden="true">↑</span> Jump</button>
+    <button type="button" data-action="duck"><span aria-hidden="true">↓</span> Duck</button>
+  </div>
+
+  <footer class="bottom">
+    <div class="key-guide">
+      <span><kbd>←</kbd><kbd>→</kbd> Move</span>
+      <span><kbd>SPACE</kbd><kbd>↑</kbd> Jump</span>
+      <span><kbd>↓</kbd> Duck</span>
+    </div>
+    <div class="tap-guide">Tap left to jump <b>·</b> Tap right to duck</div>
+    <div class="chase" id="chase" hidden><span id="chase-text">Farmer chasing</span><i aria-hidden="true"></i></div>
+    <div class="route-guide" id="route-guide"><span>FARMYARD</span><b>→</b><span>BARN</span><b>→</b><span>KITCHEN</span></div>
+  </footer>
+
+  <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
